@@ -1,6 +1,9 @@
-scheme:
+base24:
+  filename: schemes/{{ scheme-system }}/{{ scheme-slug }}.yaml
+  supported-systems:
+    - base24
+
+base16:
   filename: schemes/{{ scheme-system }}/{{ scheme-slug }}.yaml
   supported-systems:
     - base16
-    - base24
-    
