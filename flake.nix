@@ -3,6 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default-linux";
     iosevka-hashcube.url = "git+https://tangled.org/did:plc:efquyxtdunysezeo27wkrw5l";
+    tinted-builder-rust.url = "github:hashcube-dev/tinted-builder-rust";
   };
   outputs =
     {
@@ -10,6 +11,7 @@
       nixpkgs,
       systems,
       iosevka-hashcube,
+      tinted-builder-rust,
       ...
     }:
     let
@@ -27,6 +29,7 @@
             typst
             typstPackages.catppuccin
             iosevka-hashcube.packages.${system}.default
+            tinted-builder-rust.packages.${system}.default
             catppuccin-catwalk
           ]; };
         }
