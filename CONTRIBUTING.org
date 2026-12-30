@@ -31,10 +31,8 @@ alias.
 
 * Submitting a Manifest
 
-Please submit your manifest as a PR on either
-[Tangled](https://tangled.org/hashcube.dev/asciimplicity/pulls/new) or
-[GitHub](https://github.com/hashcube-dev/asciimplicity/compare). Please also
-ensure your manifest builds correctly and all the info is correct. 
+Please submit your manifest as a PR on either [[https://tangled.org/hashcube.dev/asciimplicity/pulls/new][Tangled]] or [[https://github.com/hashcube-dev/asciimplicity/compare][GitHub]]. Please also
+ensure your manifest builds correctly and all the info is correct.
 
 #+BEGIN_QUOTE
 [!NOTE]
