@@ -5,43 +5,52 @@ def main [
   scheme: string = "@all"
   font: string = "Iosevka Hashcube"
 ] {
-  let cfg = ls | where name == custom.yaml | get name | if $in.0? == null { {} } else { open $in.0 } | default $scheme scheme | default $font font
   mut built = 0
+  let cfg = ls | where name == custom.yaml | get name | if $in.0? == null { {} } else { open $in.0 } | default $scheme scheme | default $font font
   mkdir out
   let manifests = ls -l manifests/*.yaml | where type == file | get name | each {|x| $x | parse 'manifests/{name}.yaml' | get name | $in.0 }
   let schemes = ls schemes/**/* | where type == file | get name | each {|x| $x | parse 'schemes/{name}.yaml' | get name | $in.0 }
   if $toBuild == "@all" {
     print "Manifest name is set to @all, compiling all manifests"
+
     if $cfg.scheme == "@all" {
       print "Scheme name is set to @all, compiling all schemes"
+
+      $built = ($schemes | length) * ($manifests | length)
       for scheme in $schemes {
 	for manifest in $manifests {
 	  build_manifest $manifest $scheme $cfg.font
-	  $built += 1
 	}
       }
     } else {
+    
+      $built = ($manifests | length)
       for manifest in $manifests {
 	build_manifest $manifest $cfg.scheme $cfg.font
-	$built += 1
       }
     }
   } else {
+
     mut manifest = $toBuild
     while (ls -l $"manifests/($manifest).yaml" | $in.target.0 != null) {
       $manifest = ls -l $"manifests/($manifest).yaml" | $in.target.0 | parse '{name}.yaml' | get name | $in.0
     }
+
     if $cfg.scheme == "@all" {
       print "Scheme name is set to @all, compiling all schemes"
+      
+      $built = ($schemes | length)
       for scheme in $schemes {
 	build_manifest $manifest $scheme $cfg.font
-	$built += 1
       }
     } else {
+
       build_manifest $manifest $cfg.scheme $cfg.font
-      $built += 1
+      $built = 1
     }
   }
+
+  while (job list | length) > 0 {}
   if built == 1 {
     print $"Done building ($built) manifest"
   } else {
@@ -54,9 +63,27 @@ def build_manifest [
   scheme: string
   font: string
 ] {
-    mkdir $"out/($scheme)"
-    print $"Compiling ($manifest) for ($scheme)..."
-    typst c main.typ $"out/($scheme)/($manifest){p}.png" --input scheme=$"($scheme)" --input manifest=$"($manifest)" --input font=$"($font)" --ppi 72
-    mv $"out/($scheme)/($manifest)1.png" $"out/($scheme)/($manifest)-vertical.png"
-    mv $"out/($scheme)/($manifest)2.png" $"out/($scheme)/($manifest)-horizontal.png"
+  async {
+    let temp_name = $"($manifest):($scheme)" | hash sha256
+    mkdir $"out/scheme-manifest/($scheme)/($manifest)"
+    mkdir $"out/manifest-scheme/($manifest)/($scheme)"
+    typst c main.typ $"out/($temp_name){p}.png" --input scheme=$"($scheme)" --input manifest=$"($manifest)" --input font=$"($font)" --ppi 72
+    mv $"out/($temp_name)1.png"                                                   $"out/scheme-manifest/($scheme)/($manifest)/vertical.png"
+    mv $"out/($temp_name)2.png"                                                   $"out/scheme-manifest/($scheme)/($manifest)/horizontal.png"
+    cp $"out/scheme-manifest/($scheme)/($manifest)/vertical.png"   $"out/manifest-scheme/($manifest)/($scheme)/vertical.png"
+    cp $"out/scheme-manifest/($scheme)/($manifest)/horizontal.png" $"out/manifest-scheme/($manifest)/($scheme)/horizontal.png"
+    print $"Compiled ($manifest) for ($scheme)..."
+  }
+}
+
+def async [ func: closure ] {
+  while (job list | length) > (2 ** 19) {}
+  job spawn {
+    do $func
+  }
+}
+
+def unasync [ func: closure ] {
+  while (job list | length) > (2 ** 19) {}
+  do $func
 }
