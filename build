@@ -1,16 +1,23 @@
 #!/usr/bin/env nu
 
-def main [
-  toBuild: string = "@all"
-  scheme: string = "@all"
+def manifests [] {
+  ls -l manifests/*.yaml | where type == file | get name | each {|x| $x | parse 'manifests/{name}.yaml' | get name | $in.0 } | append "@all"
+}
+def schemes [] {
+  ls schemes/**/* | where type == file | get name | each {|x| $x | parse 'schemes/{name}.yaml' | get name | $in.0 } | append "@all"
+}
+
+export def main [
+  manifest: string@manifests = "@all"
+  scheme: string@schemes = "@all"
   font: string = "Iosevka Hashcube"
 ] {
   mut built = 0
   let cfg = ls | where name == custom.yaml | get name | if $in.0? == null { {} } else { open $in.0 } | default $scheme scheme | default $font font
   mkdir out
-  let manifests = ls -l manifests/*.yaml | where type == file | get name | each {|x| $x | parse 'manifests/{name}.yaml' | get name | $in.0 }
-  let schemes = ls schemes/**/* | where type == file | get name | each {|x| $x | parse 'schemes/{name}.yaml' | get name | $in.0 }
-  if $toBuild == "@all" {
+  let manifests = manifests | drop
+  let schemes = schemes | drop
+  if $manifest == "@all" {
     print "Manifest name is set to @all, compiling all manifests"
 
     if $cfg.scheme == "@all" {
@@ -31,9 +38,9 @@ def main [
     }
   } else {
 
-    mut manifest = $toBuild
-    while (ls -l $"manifests/($manifest).yaml" | $in.target.0 != null) {
-      $manifest = ls -l $"manifests/($manifest).yaml" | $in.target.0 | parse '{name}.yaml' | get name | $in.0
+    mut base_manifest = $manifest
+    while (ls -l $"manifests/($base_manifest).yaml").type.0 != file {
+      $base_manifest = (ls -l $"manifests/($manifest).yaml").target.0 | parse '{name}.yaml' | get name.0
     }
 
     if $cfg.scheme == "@all" {
@@ -41,11 +48,11 @@ def main [
       
       $built = ($schemes | length)
       for scheme in $schemes {
-	build_manifest $manifest $scheme $cfg.font
+	build_manifest $base_manifest $scheme $cfg.font
       }
     } else {
 
-      build_manifest $manifest $cfg.scheme $cfg.font
+      build_manifest $base_manifest $cfg.scheme $cfg.font
       $built = 1
     }
   }
