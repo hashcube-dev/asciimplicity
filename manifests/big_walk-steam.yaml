@@ -1,0 +1,41 @@
+Title: Big Walk
+Origin: Steam
+Year: 2026
+Genre: Adventure
+Author: House House
+Singleplayer: false
+Online: true
+Local: false
+Drawing: |
+  {
+  show "#": set text(fill: palette.base08.rgb.full)
+  show "@": set text(fill: palette.base06.rgb.full)
+  show "%": set text(fill: palette.base05.rgb.full)
+  show "&": set text(fill: palette.base04.rgb.full)
+  show "_": set text(fill: palette.base08.rgb.full)
+  show "\\": set text(fill: palette.base08.rgb.full)
+  show "/": set text(fill: palette.base08.rgb.full)
+  show "|": set text(fill: palette.base08.rgb.full)
+  `                     ______ `.text; [\ ]
+  `                   _/######\`.text; [\ ]
+  `        ____     _/########|`.text; [\ ]
+  `    ___/####\___/##########/`.text; [\ ]
+  `  _/#####################/  `.text; [\ ]
+  ` /####/&&&&&&\#########/    `.text; [\ ]
+  `/###/@@%&&&&%@@\#####/      `.text; [\ ]
+  `|###|@@@@@@@@@@|###/        `.text; [\ ]
+  `\###\@@@@@@@@@@/###/        `.text; [\ ]
+  ` \####\@@@@@@/####/         `.text; [\ ]
+  `   \############/           `.text; [\ ]
+  `       \####/               `.text; [\ ]
+  }
+  {
+  show "]": set text(fill: palette.base0A.rgb.full)
+  show "_": set text(fill: palette.base0A.rgb.full)
+  show "\\": set text(fill: palette.base0A.rgb.full)
+  show "/": set text(fill: palette.base0A.rgb.full)
+  show "|": set text(fill: palette.base0A.rgb.full)
+  `    ___/]]]]\___            `.text; [\ ]
+  `  _/]]]]]]]]]]]]\_          `.text; [\ ]
+  ` /]]]]]]]]]]]]]]]]\         `.text; [\ ]
+  }
