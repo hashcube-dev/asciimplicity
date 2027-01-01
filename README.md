@@ -6,10 +6,17 @@ Asciimplicity is a Programmatically generated set of Steam Grids made from a sim
 
 ## Build Instructions
 
-Requirements:
+### Requirements
+
 - Typst Compiler
 - Nushell (to run the build script)
 - [Iosevka Hashcube](https://tangled.org/did:plc:efquyxtdunysezeo27wkrw5l)
+
+Nix makes building easier as everything is in a Nix shell.
+
+### Build Script
+
+#### Usage
 
 ```sh
 ./build (manifest) (scheme) (font)
