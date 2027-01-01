@@ -1,0 +1,25 @@
+Title: Meccha Chameleon
+Origin: Steam
+Year: 2026
+Genre: Stealth Party Game
+Author: lemorion_1224
+Singleplayer: false
+Online: true
+Local: false
+Drawing: |
+  show "@": set text(fill: palette.base01.rgb.full)
+  `              ___           `.text; [\ ]
+  `             /. .\          `.text; [\ ]
+  `  ________   | u |     ____ `.text; [\ ]
+  ` /@@@@@@@@\__\___/____/####\`.text; [\ ]
+  ` \@@@@@@@@@################/`.text; [\ ]
+  `        \@@@@##########/    `.text; [\ ]
+  `          |@@#####/         `.text; [\ ]
+  `          |@@@@###|         `.text; [\ ]
+  `          |@@@@@##|         `.text; [\ ]
+  `          /@@@@@@@|         `.text; [\ ]
+  `             @@@@ \         `.text; [\ ]
+  `                @@@         `.text; [\ ]
+  `                            `.text; [\ ]
+  `                            `.text; [\ ]
+  `                            `.text; [\ ]
