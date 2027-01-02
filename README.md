@@ -31,7 +31,8 @@ The values in this file will override arguments passed in to `./build`.
 
 > [!WARNING]
 > Asciimplicity is specifically made for Iosevka Hashcube (and by extension Iosevka and derivatives of Iosevka)
-> and more generally monospace fonts. If your specific font does not work, please do not make an issue on this repo, I will likely not fix it
+> and more generally monospace fonts. If your specific font does not work, please do not make an issue on this repo, I will likely not fix it.
+> You are welcome to fix issues you have with this project and I might let them in
 
 ## FAQ
 
@@ -87,4 +88,4 @@ I might add it. However, through the power of open-source, YOU HAVE THE POWER (t
 
 ### Can I add a colorscheme?
 
-Yes! Add a PR and I'll add it.
+[I can't decide that](https://github.com/tinted-theming/schemes)
